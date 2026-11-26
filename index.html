@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Special Surprise For You ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- Floating Hearts Background Container -->
+  <div id="hearts-container" class="hearts-container"></div>
+
+  <!-- Music Player Controller (Hidden/Floating) -->
+  <div class="music-player" id="musicPlayer">
+    <button id="musicToggle" class="music-btn" title="Play/Pause Music">
+      <span id="musicIcon">🎵</span>
+      <span class="music-text">Song Playing</span>
+    </button>
+  </div>
+  <audio id="bgMusic" loop preload="auto">
+    <!-- Replace this with your romantic song file in assets/music/ -->
+    <source src="assets/music/romantic-song.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- ================= SCREEN 1: DO YOU LOVE ME? ================= -->
+  <section id="screen-question" class="screen active">
+    <div class="card question-card">
+      <div class="gif-container">
+        <!-- Cute animated romantic gif -->
+        <img id="mainGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHYxd256MnZobGZudWRicXp5bDF2emV0enoxc3p1dnR6ajc4YW00ayZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute love gif" class="love-gif">
+      </div>
+      <h2 class="sub-title">Hey Gorgeous... ✨</h2>
+      <h1 class="main-title">Do you love me? 🥺❤️</h1>
+      <p class="hint-text">Choose your answer carefully!</p>
+      
+      <div class="btn-group" id="btnGroup">
+        <button id="btnYes" class="btn btn-yes">YES! 🥰</button>
+        <button id="btnNo" class="btn btn-no">NO 😜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2: CELEBRATION & BIRTHDAY WISH ================= -->
+  <section id="screen-celebration" class="screen hidden">
+    <div class="celebration-wrapper">
+      
+      <!-- Header Banner -->
+      <header class="bday-header">
+        <span class="badge">Today is your special day! 🌟</span>
+        <h1 class="bday-title animate-pop">Happy Birthday, <span id="herName" class="highlight-name">My Love</span>! 🎂✨</h1>
+        <p class="bday-subtitle">You make my entire world brighter every single day 💕</p>
+      </header>
+
+      <!-- Interactive Birthday Cake Section -->
+      <div class="cake-box card">
+        <div class="cake-container">
+          <div class="cake">
+            <div class="plate"></div>
+            <div class="layer layer-bottom"></div>
+            <div class="layer layer-middle"></div>
+            <div class="layer layer-top"></div>
+            <div class="icing"></div>
+            <div class="drip drip1"></div>
+            <div class="drip drip2"></div>
+            <div class="drip drip3"></div>
+            <div class="candle">
+              <div class="flame" id="candleFlame"></div>
+            </div>
+          </div>
+        </div>
+        <p id="candleInstruction" class="candle-text">✨ Tap on the candle to blow it out and make a wish! ✨</p>
+        <button id="blowBtn" class="btn btn-small">💨 Blow Candle</button>
+      </div>
+
+      <!-- Memories Photo Gallery (Polaroid Style) -->
+      <div class="memories-section card">
+        <h2 class="section-title">Our Beautiful Memories 📸💖</h2>
+        <p class="section-subtitle">A few of my favorite moments with you...</p>
+        
+        <div class="polaroid-gallery">
+          <!-- Memory 1 -->
+          <div class="polaroid-card">
+            <div class="pin">📌</div>
+            <div class="photo-frame">
+              <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&auto=format&fit=crop&q=80" alt="Memory 1" class="gallery-photo">
+            </div>
+            <p class="caption">The smile that stole my heart ❤️</p>
+          </div>
+
+          <!-- Memory 2 -->
+          <div class="polaroid-card">
+            <div class="pin">📌</div>
+            <div class="photo-frame">
+              <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&auto=format&fit=crop&q=80" alt="Memory 2" class="gallery-photo">
+            </div>
+            <p class="caption">Every day with you is pure magic ✨</p>
+          </div>
+
+          <!-- Memory 3 -->
+          <div class="polaroid-card">
+            <div class="pin">📌</div>
+            <div class="photo-frame">
+              <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=600&auto=format&fit=crop&q=80" alt="Memory 3" class="gallery-photo">
+            </div>
+            <p class="caption">Forever grateful to have you by my side 🌹</p>
+          </div>
+        </div>
+        <p class="edit-hint">(You can easily replace these photos with your own in the code!)</p>
+      </div>
+
+      <!-- Love Letter Section -->
+      <div class="letter-box card">
+        <div class="wax-seal">💌</div>
+        <h2 class="letter-title">A Letter From My Heart</h2>
+        <div class="letter-content" id="letterText">
+          <p>Dearest <strong class="her-name-text">Babe</strong>,</p>
+          <p>
+            On this very special day, I just want to remind you how much you mean to me. 
+            Your laugh is my favorite sound, your happiness is my biggest wish, and having you in my life is the best blessing I could ever ask for.
+          </p>
+          <p>
+            May this new year of your life bring you endless joy, peace, success, and all the love that your beautiful heart deserves. I promise to always stand by you, make you laugh when you're down, and love you more with every passing second.
+          </p>
+          <p class="signature">
+            Forever & Always Yours,<br>
+            <span class="heart-sign">❤️❤️❤️</span>
+          </p>
+        </div>
+        <button id="sparkleWishBtn" class="btn btn-yes">Send Virtual Hugs & Kisses! 💋✨</button>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>Made with all my heart just for you 💖</p>
+      </footer>
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
