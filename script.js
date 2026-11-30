@@ -312,15 +312,41 @@ function blowOutCandle() {
     confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
   }, 1500);
 
-  // Phase 4: reveal the photo slideshow, letter & the rest
+function smoothScrollToElement(el, duration = 1500) {
+  const startY = window.scrollY;
+  const targetY = el.getBoundingClientRect().top + startY - 24;
+  const diff = targetY - startY;
+  let startTime = null;
+
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function step(timestamp) {
+    if (!startTime) startTime = timestamp;
+    const elapsed = timestamp - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    window.scrollTo(0, startY + diff * easeInOutCubic(progress));
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+  // Phase 4: reveal the photo slideshow, letter & the rest smoothly
   setTimeout(() => {
     const wrap = document.getElementById("celebrationWrapper");
     wrap.classList.remove("locked");
     wrap.classList.add("unlocked");
+    if (typeof window.restartPhotoShow === "function") {
+      window.restartPhotoShow();
+    }
+    const memoriesEl = document.querySelector(".memories-section");
     setTimeout(() => {
-      document.querySelector(".memories-section").scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 600);
-  }, 3000);
+      smoothScrollToElement(memoriesEl, 1600);
+    }, 250);
+  }, 2600);
 }
 
 candleFlame.addEventListener("click", blowOutCandle);
@@ -572,6 +598,7 @@ const PLACEHOLDER_PHOTOS = [
     }, 400);
   }
   showSlide(0);
+  window.restartPhotoShow = () => showSlide(0);
   setInterval(() => showSlide((current + 1) % slides.length), 4500);
 
   // Marquee rows: duplicate the list so the loop is seamless
